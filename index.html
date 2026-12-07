@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Bóveda de contraseñas y notas cifrada en una memoria USB.">
+  <meta name="theme-color" content="#102822">
+  <link rel="icon" href="./icons/favicon.ico">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./src/styles.css">
+  <title>Encrypted Locker</title>
+</head>
+<body>
+  <a class="skip" href="#screen">Ir al contenido</a>
+  <div class="app-backdrop" aria-hidden="true"></div>
+  <div class="shell">
+    <aside class="glass sidebar">
+      <a class="brand" href="./" aria-label="Encrypted Locker, inicio" data-nav="home">
+        <img src="./icons/pwa-192.png" alt="" width="44" height="44">
+        <span><strong>Encrypted Locker</strong><small>Portable USB password vault</small></span>
+      </a>
+      <nav id="navigation" aria-label="Menú principal"></nav>
+      <div class="side-foot" id="connection"></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <span id="breadcrumb">Inicio</span>
+        <div class="top-actions">
+          <button type="button" class="button secondary" id="install" hidden>Instalar</button>
+          <button type="button" class="button secondary" id="lock" hidden>Bloquear</button>
+        </div>
+      </header>
+      <p id="feedback" class="notice" role="status" hidden></p>
+      <main id="screen" tabindex="-1">
+        <section class="glass panel" aria-labelledby="startup-title">
+          <div class="panel-head">
+            <h1 id="startup-title">Bóveda USB</h1>
+            <p id="startup-status" role="status">Cargando las opciones de la bóveda…</p>
+            <noscript><p>Activa JavaScript en el navegador para abrir Encrypted Locker.</p></noscript>
+          </div>
+        </section>
+      </main>
+      <footer><span>Encrypted Locker</span><span>Bóveda local · KDBX 4</span></footer>
+    </div>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <script type="module" src="/src/startup.js"></script>
+</body>
+</html>

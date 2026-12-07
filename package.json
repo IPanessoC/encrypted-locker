@@ -1,0 +1,24 @@
+{
+  "name": "encrypted-locker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test",
+    "test:pages": "node scripts/check-pages.mjs"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "0.9.12",
+    "@zip.js/zip.js": "2.25.1",
+    "hash-wasm": "4.13.0",
+    "kdbxweb": "2.1.1",
+    "papaparse": "5.7.1",
+    "vite": "8.4.1"
+  },
+  "overrides": {
+    "@xmldom/xmldom": "0.9.12"
+  }
+}
