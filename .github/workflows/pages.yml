@@ -13,6 +13,9 @@ concurrency:
   group: github-pages
   cancel-in-progress: false
 
+env:
+  PAGES_ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+
 jobs:
   deploy:
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
@@ -28,7 +31,7 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
         id: pages
       - run: npm ci
       - run: npm test
@@ -39,8 +42,22 @@ jobs:
           base="${PAGES_BASE_PATH%/}/"
           npm run build -- --base "$base"
           npm run test:pages -- "$base"
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
+        id: upload
         with:
+          name: ${{ env.PAGES_ARTIFACT_NAME }}
           path: dist
-      - uses: actions/deploy-pages@v4
+      - name: Allow the Pages artifact to become visible
+        env:
+          PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          if [[ -z "$PAGES_ARTIFACT_ID" ]]; then
+            echo '::error::The upload step did not return a Pages artifact ID.'
+            exit 1
+          fi
+          # The deployment action can briefly read a stale artifact list (actions/deploy-pages#451).
+          sleep 60
+      - uses: actions/deploy-pages@v5
         id: deployment
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
