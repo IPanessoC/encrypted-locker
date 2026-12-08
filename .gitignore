@@ -1,6 +1,7 @@
 node_modules/
 dist/
 *.local
+/README.local.md
 *.locker.zip
 *.kdbx
 *.csv
